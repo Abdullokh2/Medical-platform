@@ -47,7 +47,14 @@ const doctor = {
   ],
 }
 
-export default function DoctorProfilePage({ params }: { params: { id: string } }) {
+// ✅ Updated to work with Next.js 15 type changes
+export default async function DoctorProfilePage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params // still works with your DoctorReviews & appointment booking
+
   return (
     <div className="container py-12">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -69,7 +76,9 @@ export default function DoctorProfilePage({ params }: { params: { id: string } }
                     <div className="flex items-center mt-2 md:mt-0">
                       <Star className="h-5 w-5 text-yellow-500 fill-yellow-500 mr-1" />
                       <span className="font-medium">{doctor.rating}</span>
-                      <span className="text-muted-foreground text-sm ml-1">({doctor.reviews} reviews)</span>
+                      <span className="text-muted-foreground text-sm ml-1">
+                        ({doctor.reviews} reviews)
+                      </span>
                     </div>
                   </div>
                   <p className="text-primary font-medium mb-4">{doctor.specialty}</p>
@@ -116,7 +125,9 @@ export default function DoctorProfilePage({ params }: { params: { id: string } }
               <Card>
                 <CardHeader>
                   <CardTitle>About Dr. Alisher Karimov</CardTitle>
-                  <CardDescription>Professional background and specializations</CardDescription>
+                  <CardDescription>
+                    Professional background and specializations
+                  </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div>
@@ -143,13 +154,15 @@ export default function DoctorProfilePage({ params }: { params: { id: string } }
               </Card>
             </TabsContent>
             <TabsContent value="reviews" className="mt-4">
-              <DoctorReviews doctorId={params.id} />
+              <DoctorReviews doctorId={id} />
             </TabsContent>
             <TabsContent value="availability" className="mt-4">
               <Card>
                 <CardHeader>
                   <CardTitle>Available Appointment Slots</CardTitle>
-                  <CardDescription>Select a day and time to book your appointment</CardDescription>
+                  <CardDescription>
+                    Select a day and time to book your appointment
+                  </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-6">
@@ -179,4 +192,3 @@ export default function DoctorProfilePage({ params }: { params: { id: string } }
     </div>
   )
 }
-
